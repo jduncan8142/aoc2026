@@ -1,6 +1,11 @@
-import sys;from functools import cache;sys.setrecursionlimit(10**5)
-R={l.split()[0]:l.split()[2:]for l in open(0)if l.strip()}
-v=lambda s:complex(*map(int,s.split(',')))
-@cache
-def p(k):a,b,*c=R[k];return v(b)if a=='at'else v(a)+p(c[0])if b=='from'else(p(b)+p(c[1]))/2
-z=p('SHOVEL');print(f'{z.real:.15g},{z.imag:.15g}')
+import numpy as np
+N={};E=[];B=[];v=lambda s:complex(*map(int,s.split(',')))
+for j,l in enumerate(open(0)):
+ k,_,a,b,*c=l.split()
+ E+=[(j,N.setdefault(n,len(N)),w)for n,w in[(k,1)]+([]if a=='at'else[(c[0],-1)]if b=='from'else[(k,1),(b,-1),(c[1],-1)])]
+ B+=[v(b)if a=='at'else v(a)if b=='from'else 0]
+M=np.zeros((len(B),len(N)))
+for j,i,w in E:M[j,i]+=w
+s=np.linalg.lstsq(M,B)[0]
+for k in'SHOVEL','X':
+ if k in N:z=s[N[k]];print(f'{z.real:.0f},{z.imag:.0f}')
