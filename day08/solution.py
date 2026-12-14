@@ -1,5 +1,7 @@
 import re
-s,a,n=re.findall(r': (\w+)',open(0).read());s=list(s);a,n=int(a),int(n)
-N=0
-while len(s)<a+n:N+=1;s+=s[N-1:2*N-1][::-1]
-print(''.join(s[a-1:a+n-1]))
+from math import isqrt
+s,a,n=re.findall(r': (\w+)',open(0).read());a,n,L=int(a),int(n),len(s)
+def c(i):
+ while i>=L:N=(isqrt(8*(i-L)+1)+1)//2;i=2*N-2-(i-L-N*(N-1)//2)
+ return s[i]
+for o in(0,10**14):print(''.join(c(i+o-1)for i in range(a,a+n)))
